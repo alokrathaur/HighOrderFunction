@@ -1,0 +1,171 @@
+🔑 Common Higher-Order Functions in Swift
+
+import Foundation
+
+// Sample data
+let numbers = [1, 2, 3, 4, 5, 6]
+let strings = ["1", "2", "three", "4"]
+let arrays = [[1, 2], [3, 4], [5]]
+let names = ["Alice", "Bob", "Charlie"]
+
+// 1. map -> double each number
+let doubled = numbers.map { $0 * 2 }
+print("map ->", doubled)  // [2, 4, 6, 8, 10, 12]
+
+// 2. compactMap -> convert string to Int, skip nils
+let converted = strings.compactMap { Int($0) }
+print("compactMap ->", converted)  // [1, 2, 4]
+
+// 3. flatMap -> flatten nested arrays
+let flat = arrays.flatMap { $0 }
+print("flatMap ->", flat)  // [1, 2, 3, 4, 5]
+
+// 4. filter -> keep only even numbers
+let evens = numbers.filter { $0 % 2 == 0 }
+print("filter ->", evens)  // [2, 4, 6]
+
+// 5. reduce -> sum of numbers
+let sum = numbers.reduce(0) { $0 + $1 }
+print("reduce -> sum =", sum)  // 21
+
+// 6. forEach -> just iterate
+print("forEach ->")
+names.forEach { print("Hello, \($0)!") }
+
+// 7. sorted -> ascending and descending
+let ascending = numbers.sorted()
+let descending = numbers.sorted(by: >)
+print("sorted ascending ->", ascending)    // [1, 2, 3, 4, 5, 6]
+print("sorted descending ->", descending)  // [6, 5, 4, 3, 2, 1]
+
+// 8. contains(where:) -> check condition
+let hasLarge = numbers.contains { $0 > 4 }
+print("contains -> any > 4 ?", hasLarge)  // true
+
+// 9. allSatisfy -> check if all satisfy condition
+let allPositive = numbers.allSatisfy { $0 > 0 }
+print("allSatisfy -> all > 0 ?", allPositive)  // true
+
+// 10. first(where:) -> find first match
+if let firstEven = numbers.first(where: { $0 % 2 == 0 }) {
+    print("first(where:) -> first even =", firstEven)  // 2
+}
+
+
+1. map
+
+Transforms each element in a collection and returns a new collection.
+It does not modify the original array.
+
+let numbers = [1, 2, 3, 4, 5]
+
+// Multiply each number by 2
+let doubled = numbers.map { $0 * 2 }
+print(doubled)  // [2, 4, 6, 8, 10]
+
+2. compactMap
+
+Similar to map, but it removes any nil values.
+It’s useful when your transformation might return nil.
+
+let strings = ["1", "2", "three", "4"]
+
+// Convert to Int, ignore invalid ones
+let numbers = strings.compactMap { Int($0) }
+print(numbers)  // [1, 2, 4]
+
+3. flatMap
+
+Used to flatten nested collections into a single array.
+(It used to also handle optionals before Swift 4.1, now compactMap does that job.)
+
+let arrays = [[1, 2], [3, 4], [5]]
+
+// Flatten into single array
+let flat = arrays.flatMap { $0 }
+print(flat)  // [1, 2, 3, 4, 5]
+
+4. filter
+
+Keeps only the elements that satisfy a condition.
+
+let numbers = [1, 2, 3, 4, 5, 6]
+
+// Keep only even numbers
+let evens = numbers.filter { $0 % 2 == 0 }
+print(evens)  // [2, 4, 6]
+
+5. reduce
+
+Combines all elements into a single value (starting with an initial value).
+
+let numbers = [1, 2, 3, 4, 5]
+
+// Sum of all numbers
+let sum = numbers.reduce(0) { $0 + $1 }
+print(sum)  // 15
+
+// Multiply all numbers
+let product = numbers.reduce(1) { $0 * $1 }
+print(product)  // 120
+
+6. forEach
+
+Like a loop, but doesn’t return anything.
+Just executes the closure on each element.
+
+let names = ["Alice", "Bob", "Charlie"]
+
+names.forEach { print("Hello, \($0)!") }
+
+// Output:
+// Hello, Alice!
+// Hello, Bob!
+// Hello, Charlie!
+
+7. sorted(by:)
+
+Sorts the collection based on a given rule.
+(It returns a new array, doesn’t change the original unless you use .sort().)
+
+let numbers = [5, 3, 8, 1]
+
+// Sort ascending
+let ascending = numbers.sorted()
+print(ascending)  // [1, 3, 5, 8]
+
+// Sort descending
+let descending = numbers.sorted(by: >)
+print(descending) // [8, 5, 3, 1]
+
+8. contains(where:)
+
+Checks if any element satisfies a condition.
+
+let numbers = [10, 20, 30, 40]
+
+// Check if any number is greater than 25
+let hasLarge = numbers.contains { $0 > 25 }
+print(hasLarge)  // true
+
+9. allSatisfy
+
+Returns true only if all elements satisfy the condition.
+
+let ages = [18, 21, 25, 30]
+
+// Check if everyone is adult
+let allAdults = ages.allSatisfy { $0 >= 18 }
+print(allAdults)  // true
+
+10. first(where:)
+
+Finds the first element that satisfies a condition.
+
+let numbers = [1, 3, 5, 8, 10]
+
+// First even number
+if let firstEven = numbers.first(where: { $0 % 2 == 0 }) {
+    print(firstEven)  // 8
+}
+
